@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Deployment | Static Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: #63b3ed;
+        }
+
+        .logo h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .hero h2 i {
+            color: #4299e1;
+        }
+
+        .deployment-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #48bb78;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 500;
+            margin: 1rem 0 2rem;
+        }
+
+        /* Overview Cards */
+        .overview {
+            padding: 2rem 0;
+        }
+
+        .overview h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #2d3748;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            font-size: 2.2rem;
+            color: #4299e1;
+            margin-bottom: 1rem;
+        }
+
+        .card h4 {
+            color: #2d3748;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        /* Deployment Process */
+        .process {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+        }
+
+        .process h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.2rem;
+            background: #f8fafc;
+            border-radius: 10px;
+            border-left: 4px solid #4299e1;
+        }
+
+        .step-number {
+            background: #4299e1;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Tech Stack */
+        .tech {
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .tech h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #2d3748;
+        }
+
+        .tech-icons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .tech-icon {
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .tech-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .tech-icon i {
+            font-size: 3rem;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2d3748;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer h4 {
+            color: #63b3ed;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .deployment-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+
+        .author {
+            color: #a0aec0;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .logo h1 {
+                font-size: 2rem;
+            }
+            
+            .hero h2, .process h3, .overview h3, .tech h3 {
+                font-size: 1.5rem;
+            }
+            
+            .hero-content, .process {
+                padding: 1.5rem;
+            }
+            
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-server"></i>
+                <h1>DevOps Deployment</h1>
+            </div>
+            <p class="tagline">Static website deployment using automation tools and Bash Scripting.</p>
+            <div class="deployment-badge">
+                <i class="fas fa-check-circle"></i>
+                Successfully Deployed
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2><i class="fas fa-rocket"></i> Deployment Overview</h2>
+                <p>This static website demonstrates a successful deployment using "Bash Scripting". The deployment process is automated, reliable, and follows industry best standards.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="overview">
+        <div class="container">
+            <h3>Deployment Highlights</h3>
+            <div class="cards">
+                <div class="card">
+                    <i class="fas fa-bolt"></i>
+                    <h4>Automated Process</h4>
+                    <p>Zero-touch deployment with automated bash scripts</p>
+                </div>
+                
+                <div class="card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Secure & Reliable</h4>
+                    <p>Security best practices implemented</p>
+                </div>
+                
+                <div class="card">
+                    <i class="fas fa-sync-alt"></i>
+                    <h4>Quick Rollback</h4>
+                    <p>Instant rollback capability if needed</p>
+                </div>
+                
+                <div class="card">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Performance Optimized</h4>
+                    <p>Optimized for speed and efficiency</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deployment Process -->
+    <section class="process">
+        <div class="container">
+            <h3><i class="fas fa-list-ol"></i> Deployment Process</h3>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Code Preparation</h4>
+                        <p>HTML, CSS, and asset files are organized and optimized for deployment.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Server Configuration</h4>
+                        <p>Web server configured with appropriate settings and security headers.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>File Transfer</h4>
+                        <p>All website files are transferred to the production server through Apache web server configuration.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Verification</h4>
+                        <p>Deployment is verified with automated testing and validation.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Go Live</h4>
+                        <p>Website is live and accessible to users worldwide through EC2 instance I/P address.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="tech">
+        <div class="container">
+            <h3>Technology Stack</h3>
+            <div class="tech-icons">
+                <div class="tech-icon">
+                    <i class="fab fa-html5"></i>
+                    <p>HTML5</p>
+                </div>
+                <div class="tech-icon">
+                    <i class="fab fa-css3-alt"></i>
+                    <p>CSS3</p>
+                </div>
+                <div class="tech-icon">
+                    <i class="fas fa-code"></i>
+                    <p>Bash Scripting</p>
+                </div>
+                <div class="tech-icon">
+                    <i class="fab fa-aws"></i>
+                    <p>AWS Cloud</p>
+                </div>
+                <div class="tech-icon">
+                    <i class="fab fa-linux"></i>
+                    <p>Linux Server</p>
+                </div>
+                <div class="tech-icon">
+                    <i class="fab fa-server"></i>
+                    <p>Apache Server</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <h4>Deployment Confirmation</h4>
+                <div class="deployment-info">
+                    <p><i class="fas fa-check-circle"></i> This website is successfully deployed</p>
+                    <p><i class="fas fa-calendar-check"></i> Deployment Date: <span id="current-date"></span></p>
+                    <p><i class="fas fa-user-check"></i> Verified by: Sahil Suman</p>
+                </div>
+                <p class="author">DevOps Domain Studies Project • Created as part of infrastructure automation learning</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set current date
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            const dateString = now.toLocaleDateString('en-US', options);
+            document.getElementById('current-date').textContent = dateString;
+            
+            // Add animation to cards on scroll
+            const observerOptions = {
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all cards
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+            // Observe steps
+            document.querySelectorAll('.step').forEach((step, index) => {
+                step.style.opacity = '0';
+                step.style.transform = 'translateX(-20px)';
+                step.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
+                observer.observe(step);
+            });
+        });
+    </script>
+</body>
+</html>
