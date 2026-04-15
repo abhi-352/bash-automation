@@ -53,7 +53,7 @@ Displays public IP for access
 ssh ubuntu@<your-ec2-ip>
 
 2. Clone repository
-git clone https://github.com/the-sahilsuman/bash-automation.git
+git clone https://github.com/abhi-352/bash-automation.git
 cd bash-automation
 
 3. Make script executable
